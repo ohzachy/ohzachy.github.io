@@ -4,13 +4,16 @@ Saf HTML, CSS ve JavaScript ile yapılmış, mavi–turkuaz–mor tonlarında mo
 
 **Konum:** `C:\Users\USER\Desktop\portfolyo`
 
+> 📝 Bilgileri nasıl güncelleyeceğini adım adım öğrenmek için: **[DUZENLEME-REHBERI.md](DUZENLEME-REHBERI.md)**
+
 ## 📁 Dosya yapısı
 
 ```
 portfolyo/
-├─ index.html        # Tüm içerik ve bölümler
-├─ css/style.css     # Tasarım, tema, animasyonlar, duyarlılık
-├─ js/main.js        # Tema, menü, animasyonlar, form
+├─ index.html               # Tüm içerik ve bölümler
+├─ css/style.css            # Tasarım, tema, animasyonlar, duyarlılık
+├─ js/main.js               # Tema, menü, animasyonlar, form
+├─ DUZENLEME-REHBERI.md     # Bilgi güncelleme rehberi
 └─ README.md
 ```
 
