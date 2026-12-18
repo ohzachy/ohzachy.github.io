@@ -84,17 +84,21 @@ Farklı bir hava istersen örnek paletler:
 
 ## 📮 Formu gerçekten çalıştırma
 
-Form **FormSubmit** servisine bağlı — kayıt ve ücret gerekmez, mesajlar doğrudan `ohzachy@gmail.com` adresine düşer.
+Form **Google Formlar**'a bağlı — tamamen ücretsiz ve **yanıt sayısı sınırsız**. Mesajlar doğrudan `ohzachy@gmail.com` adresine düşer.
 
 ```html
-<form class="form" id="contact-form" action="https://formsubmit.co/ajax/ohzachy@gmail.com" method="POST" novalidate>
+<form class="form" id="contact-form" action="https://docs.google.com/forms/d/e/1FAIpQLSc_bZbWjj3cXNLWAe-Ki11hj0os0phmDXFSiWWjl_0wP3pcCw/formResponse" method="POST" novalidate>
 ```
 
-**İlk kullanım:** İlk test mesajından sonra FormSubmit `ohzachy@gmail.com` adresine bir **onay e-postası** gönderir. İçindeki "Activate Form" butonuna bir kez tıklaman gerekir; sonrasında tüm mesajlar otomatik gelir.
+Alan adları (`entry.846976463`, `entry.1763620148`, `entry.1688425727`) Google Formdaki soruların kimlikleridir; soru ekleyip çıkarırsan bu numaralar değişir.
 
-E-posta adresini değiştirmek için `index.html` içindeki `action` satırındaki adresi güncelle.
+**Bildirim:** Formda **Yanıtlar → ⋮ → Yeni yanıtlar için e-posta bildirimleri al** açık olmalı. Kapalıysa mesajlar yalnızca formun yanıtlar sekmesinde görünür.
 
-Alternatifler: Web3Forms (ayda 250 ücretsiz), Formspree, EmailJS veya kendi backend'in.
+**Tüm mesajların arşivi:** Formda **Yanıtlar → E-Tabloya bağla** ile bir Google E-Tablo oluştur; gelen her mesaj oraya satır olarak yazılır.
+
+Formu veya e-postayı değiştirirsen `index.html` içindeki `action` adresini ve `entry.*` alan adlarını güncelle (yeni formun kimliklerini `viewform` sayfasındaki `FB_PUBLIC_LOAD_DATA_` verisinden alabilirsin).
+
+Alternatifler: Web3Forms (ayda 250 ücretsiz), Formspree (ayda 50), EmailJS veya kendi backend'in.
 
 ## 🚀 Yayına alma (ücretsiz)
 

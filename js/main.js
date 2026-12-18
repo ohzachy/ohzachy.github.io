@@ -245,23 +245,30 @@
     }
 
     try {
-      const res = await fetch(form.action, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
-      });
-      const data = await res.json().catch(() => ({}));
+      const body = new URLSearchParams();
+      new FormData(form).forEach((value, key) => body.append(key, value));
 
-      if (!res.ok || String(data.success) !== "true") {
-        throw new Error(data.message || "Gönderim başarısız");
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        await fetch(form.action, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: body.toString(),
+          signal: controller.signal,
+        });
+      } finally {
+        clearTimeout(timer);
       }
 
       form.reset();
-      showToast("Teşekkürler! Mesajın e-postama ulaştı. 🎉");
+      showToast("Teşekkürler! Mesajın bana ulaştı. 🎉");
     } catch (err) {
       if (formError) {
         formError.textContent =
-          "Mesaj gönderilemedi. İlk kullanımda e-postana gelen onay linkine tıklaman gerekebilir.";
+          "Mesaj gönderilemedi. Lütfen tekrar dene ya da doğrudan ohzachy@gmail.com adresine yaz.";
       }
     } finally {
       if (submitBtn) {
