@@ -84,19 +84,17 @@ Farklı bir hava istersen örnek paletler:
 
 ## 📮 Formu gerçekten çalıştırma
 
-Form şu an demo modunda; doğrulayıp başarı bildirimi gösteriyor, e-posta göndermiyor.
-
-**En kolay yol — Formspree:**
-1. [formspree.io](https://formspree.io) üzerinden ücretsiz bir form oluştur.
-2. `index.html` içindeki formu şöyle güncelle:
+Form **FormSubmit** servisine bağlı — kayıt ve ücret gerekmez, mesajlar doğrudan `ohzachy@gmail.com` adresine düşer.
 
 ```html
-<form class="form" id="contact-form" action="https://formspree.io/f/SENIN_FORM_ID" method="POST">
+<form class="form" id="contact-form" action="https://formsubmit.co/ajax/ohzachy@gmail.com" method="POST" novalidate>
 ```
 
-3. `js/main.js` içinde form submit dinleyicisindeki `e.preventDefault()` satırını kaldır.
+**İlk kullanım:** İlk test mesajından sonra FormSubmit `ohzachy@gmail.com` adresine bir **onay e-postası** gönderir. İçindeki "Activate Form" butonuna bir kez tıklaman gerekir; sonrasında tüm mesajlar otomatik gelir.
 
-Alternatifler: Netlify Forms, EmailJS veya kendi backend'in.
+E-posta adresini değiştirmek için `index.html` içindeki `action` satırındaki adresi güncelle.
+
+Alternatifler: Web3Forms (ayda 250 ücretsiz), Formspree, EmailJS veya kendi backend'in.
 
 ## 🚀 Yayına alma (ücretsiz)
 

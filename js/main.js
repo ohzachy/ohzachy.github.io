@@ -212,7 +212,7 @@
   const form = $("#contact-form");
   const formError = $("#form-error");
 
-  form?.addEventListener("submit", (e) => {
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (formError) formError.textContent = "";
 
@@ -237,9 +237,38 @@
       return;
     }
 
-    // Demo: gerçek gönderim yok. Backend/Formspree için README'ye bak.
-    form.reset();
-    showToast("Teşekkürler! Mesajın alındı. 🎉");
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtn = submitBtn ? submitBtn.innerHTML : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Gönderiliyor…";
+    }
+
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || String(data.success) !== "true") {
+        throw new Error(data.message || "Gönderim başarısız");
+      }
+
+      form.reset();
+      showToast("Teşekkürler! Mesajın e-postama ulaştı. 🎉");
+    } catch (err) {
+      if (formError) {
+        formError.textContent =
+          "Mesaj gönderilemedi. İlk kullanımda e-postana gelen onay linkine tıklaman gerekebilir.";
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtn;
+      }
+    }
   });
 
   /* ---------- Yıl ---------- */
